@@ -1,5 +1,5 @@
 {
-  "experiment": "D1-D3 empirical cascade",
+  "experiment": "D1-D3 matched-recall empirical cascade",
   "seed": 42,
   "split": {
     "fit_calibrate_eval_fractions": [
@@ -37,74 +37,178 @@
       }
     }
   },
-  "thresholds_reused": {
-    "b8_gradient_boosting_c5_tau": 0.3402895628806543,
-    "selfcheck_nli_c4_tau": 0.3288471102714538,
-    "target_recall": 0.9
-  },
-  "evaluation": {
-    "b8_only": {
-      "n": 6366,
-      "n_hallucinated": 5513,
-      "n_flagged": 5666,
-      "n_accepted": 700,
-      "true_positives": 5011,
-      "recall": 0.9089424995465264,
-      "flag_rate": 0.8900408419729815,
-      "precision": 0.88439816448994,
-      "accepted_hallucination_rate": 0.7171428571428572
+  "targets": [
+    {
+      "target_recall": 0.9,
+      "baseline_thresholds": {
+        "b8": 0.340463285325104,
+        "selfcheck_nli": 0.3293275535106659
+      },
+      "calibration_baseline_flag_rate_cap": 0.8828333595099733,
+      "cascade_thresholds": {
+        "b8": 0.34289354444468806,
+        "selfcheck_nli": 0.9154574871063232
+      },
+      "cascade_calibration_tuning": {
+        "tau_b8": 0.34289354444468806,
+        "tau_selfcheck": 0.9154574871063232,
+        "stage2_calls": 764,
+        "stage2_call_rate": 0.11999371760640803,
+        "calibration_recall": 0.9000725426187886,
+        "calibration_flag_rate": 0.8822051201507775,
+        "max_allowed_flag_rate": 0.8828333595099733
+      },
+      "evaluation": {
+        "B8_only": {
+          "target_recall": 0.9,
+          "system": "B8_only",
+          "n": 6366,
+          "n_hallucinated": 5513,
+          "n_flagged": 5664,
+          "n_accepted": 702,
+          "true_positives": 5009,
+          "recall": 0.9085797206602576,
+          "flag_rate": 0.8897266729500471,
+          "precision": 0.8843573446327684,
+          "accepted_hallucination_rate": 0.717948717948718,
+          "stage2_calls": 0,
+          "stage2_call_rate": 0.0,
+          "extra_llm_generations": 0,
+          "generation_reduction_vs_always_on": 1.0,
+          "meets_target_on_eval": true
+        },
+        "SelfCheck_NLI_only": {
+          "target_recall": 0.9,
+          "system": "SelfCheck_NLI_only",
+          "n": 6366,
+          "n_hallucinated": 5513,
+          "n_flagged": 5693,
+          "n_accepted": 673,
+          "true_positives": 4982,
+          "recall": 0.9036822056956285,
+          "flag_rate": 0.8942821237825951,
+          "precision": 0.8751097839451959,
+          "accepted_hallucination_rate": 0.7890044576523031,
+          "stage2_calls": 6366,
+          "stage2_call_rate": 1.0,
+          "extra_llm_generations": 95490,
+          "generation_reduction_vs_always_on": 0.0,
+          "meets_target_on_eval": true
+        },
+        "cascade_B8_then_SelfCheck": {
+          "target_recall": 0.9,
+          "system": "cascade_B8_then_SelfCheck",
+          "n": 6366,
+          "n_hallucinated": 5513,
+          "n_flagged": 5659,
+          "n_accepted": 707,
+          "true_positives": 5008,
+          "recall": 0.9083983312171232,
+          "flag_rate": 0.8889412503927113,
+          "precision": 0.884962007421806,
+          "accepted_hallucination_rate": 0.7142857142857143,
+          "stage2_calls": 720,
+          "stage2_call_rate": 0.11310084825636192,
+          "extra_llm_generations": 10800,
+          "generation_reduction_vs_always_on": 0.8868991517436381,
+          "meets_target_on_eval": true
+        }
+      }
     },
-    "selfcheck_nli_only": {
-      "n": 6366,
-      "n_hallucinated": 5513,
-      "n_flagged": 5696,
-      "n_accepted": 670,
-      "true_positives": 4983,
-      "recall": 0.9038635951387629,
-      "flag_rate": 0.8947533773169966,
-      "precision": 0.8748244382022472,
-      "accepted_hallucination_rate": 0.7910447761194029
-    },
-    "cascade": {
-      "n": 6366,
-      "n_hallucinated": 5513,
-      "n_flagged": 6288,
-      "n_accepted": 78,
-      "true_positives": 5467,
-      "recall": 0.9916560856158172,
-      "flag_rate": 0.9877474081055608,
-      "precision": 0.8694338422391857,
-      "accepted_hallucination_rate": 0.5897435897435898
-    },
-    "selfcheck_metrics_on_stage2_subset": {
-      "n": 700,
-      "n_hallucinated": 502,
-      "n_flagged": 622,
-      "n_accepted": 78,
-      "true_positives": 456,
-      "recall": 0.9083665338645418,
-      "flag_rate": 0.8885714285714286,
-      "precision": 0.7331189710610932,
-      "accepted_hallucination_rate": 0.5897435897435898
+    {
+      "target_recall": 0.95,
+      "baseline_thresholds": {
+        "b8": 0.2900874672579114,
+        "selfcheck_nli": 0.24765968322753906
+      },
+      "calibration_baseline_flag_rate_cap": 0.9415737395947856,
+      "cascade_thresholds": {
+        "b8": 0.2913376536488282,
+        "selfcheck_nli": 0.8912690281867981
+      },
+      "cascade_calibration_tuning": {
+        "tau_b8": 0.2913376536488282,
+        "tau_selfcheck": 0.8912690281867981,
+        "stage2_calls": 382,
+        "stage2_call_rate": 0.05999685880320402,
+        "calibration_recall": 0.9501269495828799,
+        "calibration_flag_rate": 0.9414166797549867,
+        "max_allowed_flag_rate": 0.9415737395947856
+      },
+      "evaluation": {
+        "B8_only": {
+          "target_recall": 0.95,
+          "system": "B8_only",
+          "n": 6366,
+          "n_hallucinated": 5513,
+          "n_flagged": 5989,
+          "n_accepted": 377,
+          "true_positives": 5256,
+          "recall": 0.9533829131144568,
+          "flag_rate": 0.9407791391768772,
+          "precision": 0.8776089497411922,
+          "accepted_hallucination_rate": 0.6816976127320955,
+          "stage2_calls": 0,
+          "stage2_call_rate": 0.0,
+          "extra_llm_generations": 0,
+          "generation_reduction_vs_always_on": 1.0,
+          "meets_target_on_eval": true
+        },
+        "SelfCheck_NLI_only": {
+          "target_recall": 0.95,
+          "system": "SelfCheck_NLI_only",
+          "n": 6366,
+          "n_hallucinated": 5513,
+          "n_flagged": 6032,
+          "n_accepted": 334,
+          "true_positives": 5256,
+          "recall": 0.9533829131144568,
+          "flag_rate": 0.9475337731699655,
+          "precision": 0.8713527851458885,
+          "accepted_hallucination_rate": 0.7694610778443114,
+          "stage2_calls": 6366,
+          "stage2_call_rate": 1.0,
+          "extra_llm_generations": 95490,
+          "generation_reduction_vs_always_on": 0.0,
+          "meets_target_on_eval": true
+        },
+        "cascade_B8_then_SelfCheck": {
+          "target_recall": 0.95,
+          "system": "cascade_B8_then_SelfCheck",
+          "n": 6366,
+          "n_hallucinated": 5513,
+          "n_flagged": 5994,
+          "n_accepted": 372,
+          "true_positives": 5261,
+          "recall": 0.9542898603301287,
+          "flag_rate": 0.941564561734213,
+          "precision": 0.8777110443777111,
+          "accepted_hallucination_rate": 0.6774193548387096,
+          "stage2_calls": 383,
+          "stage2_call_rate": 0.060163367891925855,
+          "extra_llm_generations": 5745,
+          "generation_reduction_vs_always_on": 0.9398366321080741,
+          "meets_target_on_eval": true
+        }
+      }
     }
-  },
-  "cost": {
-    "n_evaluation_answers": 6366,
-    "b8_classifier_evaluations": 6366,
-    "stage2_selfcheck_calls": 700,
-    "stage2_escalation_rate": 0.10995915802701854,
-    "extra_samples_per_selfcheck_call": 15,
-    "always_on_selfcheck_extra_generations": 95490,
-    "cascade_extra_generations": 10500,
-    "extra_generations_saved": 84990,
-    "extra_generation_reduction_fraction": 0.8900408419729815,
-    "note": "Counts incremental LLM sample generations only. It does not claim wall-clock or monetary savings; those require measured runtime/hardware or a stated price per token."
+  ],
+  "cost_model": {
+    "unit": "incremental LLM generations",
+    "extra_samples_per_stage2_call": 15,
+    "does_not_include": [
+      "B8 compute time",
+      "wall-clock latency",
+      "monetary cost"
+    ]
   },
   "methodological_caveats": [
-    "Labels are provisional NLI labels, not verified ground truth.",
-    "Evaluation is on the calibration split, not the held-out test split.",
-    "B8 is refit on the C3 fit partition, matching the C5 procedure; the separate B8 validation_predictions.parquet is not used.",
-    "The saved C4 SelfCheck-NLI threshold was calibrated on the full calibration partition, not specifically on the Stage-2-routed subset. Cascade recall is therefore empirical; do not claim a formal conditional conformal guarantee from these two thresholds.",
-    "Generation savings assume the 15 extra samples are generated on demand only for Stage-2-routed answers. Existing precomputed samples were generated offline for the research dataset."
+    "Thresholds are empirically selected on the calibration partition; this optimization is not a formal conformal guarantee.",
+    "Evaluation metrics are measured on the separate evaluation partition; target recall is not guaranteed to be achieved there.",
+    "Labels are provisional NLI-derived labels, not verified ground truth.",
+    "Evaluation is within the calibration dataset workflow, not on the untouched held-out test split.",
+    "B8 is refit on the fit partition, matching the Block C scoring procedure.",
+    "Generation savings assume extra samples are generated on demand only for escalated answers; research samples were precomputed offline.",
+    "Only incremental LLM generations are counted; wall-clock and monetary savings have not been measured."
   ]
 }
