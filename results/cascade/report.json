@@ -1,0 +1,110 @@
+{
+  "experiment": "D1-D3 empirical cascade",
+  "seed": 42,
+  "split": {
+    "fit_calibrate_eval_fractions": [
+      0.4,
+      0.3,
+      0.3
+    ],
+    "n_calibrate": 6367,
+    "n_eval": 6366,
+    "grouping": {
+      "seed": 42,
+      "fractions": [
+        0.4,
+        0.3,
+        0.3
+      ],
+      "n_folds": 20,
+      "near_dup": true,
+      "sim_threshold": 0.9,
+      "text_col": "norm_key",
+      "n_rows": 21225,
+      "n_groups_exact": 21225,
+      "n_groups_after_merge": 21105,
+      "n_near_dup_pairs": 127,
+      "largest_group": 4,
+      "rows_per_split": {
+        "fit": 8491,
+        "calibrate": 6366,
+        "eval": 6368
+      },
+      "positives_per_split": {
+        "fit": 7356,
+        "calibrate": 5511,
+        "eval": 5514
+      }
+    }
+  },
+  "thresholds_reused": {
+    "b8_gradient_boosting_c5_tau": 0.3402895628806543,
+    "selfcheck_nli_c4_tau": 0.3288471102714538,
+    "target_recall": 0.9
+  },
+  "evaluation": {
+    "b8_only": {
+      "n": 6366,
+      "n_hallucinated": 5513,
+      "n_flagged": 5666,
+      "n_accepted": 700,
+      "true_positives": 5011,
+      "recall": 0.9089424995465264,
+      "flag_rate": 0.8900408419729815,
+      "precision": 0.88439816448994,
+      "accepted_hallucination_rate": 0.7171428571428572
+    },
+    "selfcheck_nli_only": {
+      "n": 6366,
+      "n_hallucinated": 5513,
+      "n_flagged": 5696,
+      "n_accepted": 670,
+      "true_positives": 4983,
+      "recall": 0.9038635951387629,
+      "flag_rate": 0.8947533773169966,
+      "precision": 0.8748244382022472,
+      "accepted_hallucination_rate": 0.7910447761194029
+    },
+    "cascade": {
+      "n": 6366,
+      "n_hallucinated": 5513,
+      "n_flagged": 6288,
+      "n_accepted": 78,
+      "true_positives": 5467,
+      "recall": 0.9916560856158172,
+      "flag_rate": 0.9877474081055608,
+      "precision": 0.8694338422391857,
+      "accepted_hallucination_rate": 0.5897435897435898
+    },
+    "selfcheck_metrics_on_stage2_subset": {
+      "n": 700,
+      "n_hallucinated": 502,
+      "n_flagged": 622,
+      "n_accepted": 78,
+      "true_positives": 456,
+      "recall": 0.9083665338645418,
+      "flag_rate": 0.8885714285714286,
+      "precision": 0.7331189710610932,
+      "accepted_hallucination_rate": 0.5897435897435898
+    }
+  },
+  "cost": {
+    "n_evaluation_answers": 6366,
+    "b8_classifier_evaluations": 6366,
+    "stage2_selfcheck_calls": 700,
+    "stage2_escalation_rate": 0.10995915802701854,
+    "extra_samples_per_selfcheck_call": 15,
+    "always_on_selfcheck_extra_generations": 95490,
+    "cascade_extra_generations": 10500,
+    "extra_generations_saved": 84990,
+    "extra_generation_reduction_fraction": 0.8900408419729815,
+    "note": "Counts incremental LLM sample generations only. It does not claim wall-clock or monetary savings; those require measured runtime/hardware or a stated price per token."
+  },
+  "methodological_caveats": [
+    "Labels are provisional NLI labels, not verified ground truth.",
+    "Evaluation is on the calibration split, not the held-out test split.",
+    "B8 is refit on the C3 fit partition, matching the C5 procedure; the separate B8 validation_predictions.parquet is not used.",
+    "The saved C4 SelfCheck-NLI threshold was calibrated on the full calibration partition, not specifically on the Stage-2-routed subset. Cascade recall is therefore empirical; do not claim a formal conditional conformal guarantee from these two thresholds.",
+    "Generation savings assume the 15 extra samples are generated on demand only for Stage-2-routed answers. Existing precomputed samples were generated offline for the research dataset."
+  ]
+}
