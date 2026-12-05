@@ -6,8 +6,10 @@ from src.eval import plots
 from src.eval.metrics import (
     aurac,
     evaluate_scores,
+    pareto_frontier,
     recall_threshold,
     rejection_accuracy_curve,
+    risk_coverage_curve,
     threshold_metrics,
     youden_threshold,
 )
@@ -30,6 +32,25 @@ def test_aurac_perfect_beats_reversed():
     labels = np.array([0] * 50 + [1] * 50)
     good = np.arange(100, dtype=float)
     assert aurac(good, labels) > aurac(-good, labels)
+
+
+def test_risk_coverage_keeps_tied_scores_together():
+    scores = np.array([0.1, 0.1, 0.8, 0.9])
+    labels = np.array([0, 1, 1, 0])
+    coverage, risk = risk_coverage_curve(scores, labels)
+    assert coverage == pytest.approx([0.5, 0.75, 1.0])
+    assert risk == pytest.approx([0.5, 2 / 3, 0.5])
+
+
+def test_risk_coverage_rejects_non_binary_labels():
+    with pytest.raises(ValueError, match="only 0 and 1"):
+        risk_coverage_curve(np.array([0.1, 0.9]), np.array([0, 2]))
+
+
+def test_pareto_frontier_excludes_dominated_points():
+    costs = np.array([0, 10, 20, 15])
+    recalls = np.array([0.8, 0.85, 0.85, 0.7])
+    assert pareto_frontier(costs, recalls).tolist() == [True, True, False, False]
 
 
 # ---------------------------------------------------------------------------
