@@ -43,6 +43,65 @@ def rejection_accuracy_curve(
     return retained, cum_acc[keep - 1]
 
 
+def risk_coverage_curve(
+    scores: np.ndarray, labels: np.ndarray
+) -> tuple[np.ndarray, np.ndarray]:
+    """
+    Remaining hallucination rate as coverage increases.
+
+    Higher scores mean higher hallucination risk; answers are accepted in
+    ascending score order. Tied scores enter together.
+    """
+    scores = np.asarray(scores, dtype=float)
+    labels = np.asarray(labels)
+
+    if scores.ndim != 1 or labels.ndim != 1 or len(scores) != len(labels):
+        raise ValueError("scores and labels must be one-dimensional and equal length")
+    if len(scores) == 0:
+        raise ValueError("scores and labels must not be empty")
+    if not np.isfinite(scores).all():
+        raise ValueError("scores must all be finite")
+    if not np.isin(labels, [0, 1]).all():
+        raise ValueError("labels must contain only 0 and 1")
+
+    labels = labels.astype(int)
+    order = np.argsort(scores, kind="stable")
+    sorted_scores = scores[order]
+    cumulative_risk = np.cumsum(labels[order])
+    ends = np.r_[
+        np.flatnonzero(sorted_scores[1:] != sorted_scores[:-1]),
+        len(scores) - 1,
+    ]
+    coverage = (ends + 1) / len(scores)
+    risk = cumulative_risk[ends] / (ends + 1)
+    return coverage, risk
+
+
+def pareto_frontier(costs: np.ndarray, recalls: np.ndarray) -> np.ndarray:
+    """Return points not dominated by a lower-cost, equal-or-higher-recall point."""
+    costs = np.asarray(costs, dtype=float)
+    recalls = np.asarray(recalls, dtype=float)
+
+    if costs.ndim != 1 or recalls.ndim != 1 or len(costs) != len(recalls):
+        raise ValueError("costs and recalls must be one-dimensional and equal length")
+    if len(costs) == 0:
+        raise ValueError("costs and recalls must not be empty")
+    if not np.isfinite(costs).all() or not np.isfinite(recalls).all():
+        raise ValueError("costs and recalls must all be finite")
+    if (costs < 0).any() or ((recalls < 0) | (recalls > 1)).any():
+        raise ValueError("costs must be non-negative and recalls must be in [0, 1]")
+
+    frontier = np.ones(len(costs), dtype=bool)
+    for i, (cost, recall) in enumerate(zip(costs, recalls)):
+        dominates = (
+            (costs <= cost)
+            & (recalls >= recall)
+            & ((costs < cost) | (recalls > recall))
+        )
+        frontier[i] = not dominates.any()
+    return frontier
+
+
 def aurac(scores: np.ndarray, labels: np.ndarray) -> float:
     """Area under the rejection-accuracy curve (higher is better)."""
     retained, acc = rejection_accuracy_curve(scores, labels)

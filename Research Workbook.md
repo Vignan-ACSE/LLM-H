@@ -52,8 +52,8 @@ Everything the paper needs. Roughly dependency-ordered - later experiments need 
 - [ ] **D1.** Build the two-stage router: calibrated single-pass filter → escalate uncertified cases to the calibrated sampling detector.
 - [ ] **D2.** Cost accounting: generations, tokens, wall-clock per method. Pick the cost unit early and defend it in the paper.
 - [ ] **D3.** Cost-reduction-at-fixed-recall — the headline experiment.
-- [ ] **D4.** Pareto frontier: detection quality vs. cost, every method on one figure.
-- [ ] **D5.** Risk–coverage curves: remaining hallucination rate if the system abstains on the riskiest K%.
+- [x] **D4.** Pareto frontier: detection quality vs. cost, every method on one figure.
+- [x] **D5.** Risk–coverage curves: remaining hallucination rate if the system abstains on the riskiest K%.
 - [ ] **D6.** ECE / calibration curves for the final cascade.
 
 ### Block E - Analysis
