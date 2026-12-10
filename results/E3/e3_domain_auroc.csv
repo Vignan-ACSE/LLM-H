@@ -1,0 +1,67 @@
+block,detector,subset,n,auroc
+B4,Semantic entropy,dialogue,6754.0,0.4862377096587623
+B4,Semantic entropy,qa,5982.0,0.5036035923061907
+B4,Semantic entropy,summarization,7982.0,0.5397191874844776
+B4,Discrete semantic entropy,dialogue,6754.0,0.471897050318103
+B4,Discrete semantic entropy,qa,5982.0,0.533971546787558
+B4,Discrete semantic entropy,summarization,7982.0,0.5333739868851713
+B4,Semantic entropy (non-strict),dialogue,6754.0,0.4810143146327357
+B4,Semantic entropy (non-strict),qa,5982.0,0.5816311521192139
+B4,Semantic entropy (non-strict),summarization,7982.0,0.5715879829255083
+B4,Naive entropy,dialogue,6754.0,0.5698322729901677
+B4,Naive entropy,qa,5982.0,0.5339523976725522
+B4,Naive entropy,summarization,7982.0,0.5783637252000258
+B5,SEP (TBG),dialogue,6754.0,0.3692047426257953
+B5,SEP (TBG),qa,5982.0,0.4478759394928636
+B5,SEP (TBG),summarization,7982.0,0.5258391017549023
+B5,SEP (SLT),dialogue,6754.0,0.5063736263736264
+B5,SEP (SLT),qa,5982.0,0.4615391719719318
+B5,SEP (SLT),summarization,7982.0,0.4826590236546316
+B5,Accuracy probe (TBG),dialogue,6754.0,0.6451915847310584
+B5,Accuracy probe (TBG),qa,5982.0,0.8487186022298382
+B5,Accuracy probe (TBG),summarization,7982.0,0.598703288771341
+B5,Accuracy probe (SLT),dialogue,6754.0,0.5873272122614228
+B5,Accuracy probe (SLT),qa,5982.0,0.7232041180426012
+B5,Accuracy probe (SLT),summarization,7982.0,0.6019146307876526
+B6,"Log-prob, mean",dialogue,6754.0,0.5993956043956044
+B6,"Log-prob, mean",qa,5982.0,0.5782771761528784
+B6,"Log-prob, mean",summarization,7982.0,0.6304134379648262
+B6,"Log-prob, min",dialogue,6754.0,0.567768941584731
+B6,"Log-prob, min",qa,5982.0,0.5269263670773502
+B6,"Log-prob, min",summarization,7982.0,0.5407328028171072
+B6,"Log-prob, sum",dialogue,6754.0,0.613838924233661
+B6,"Log-prob, sum",qa,5982.0,0.5236706786039651
+B6,"Log-prob, sum",summarization,7982.0,0.6370565602008942
+B3,SelfCheck-BERTScore,dialogue,,0.582
+B3,SelfCheck-BERTScore,qa,,0.642
+B3,SelfCheck-BERTScore,summarization,,0.613
+B3,SelfCheck-NLI,dialogue,,0.474
+B3,SelfCheck-NLI,qa,,0.684
+B3,SelfCheck-NLI,summarization,,0.55
+B3,SelfCheck-Prompt,dialogue,,0.434
+B3,SelfCheck-Prompt,qa,,0.606
+B3,SelfCheck-Prompt,summarization,,0.557
+B3,SelfCheck-Prompt P(No),dialogue,,0.444
+B3,SelfCheck-Prompt P(No),qa,,0.615
+B3,SelfCheck-Prompt P(No),summarization,,0.569
+B3,SelfCheck-Unigram (max),dialogue,,0.582
+B3,SelfCheck-Unigram (max),qa,,0.572
+B3,SelfCheck-Unigram (max),summarization,,0.554
+B3,SelfCheck-Unigram (avg),dialogue,,0.57
+B3,SelfCheck-Unigram (avg),qa,,0.591
+B3,SelfCheck-Unigram (avg),summarization,,0.604
+B3,Grey-box Avg(-logP),dialogue,,0.602
+B3,Grey-box Avg(-logP),qa,,0.597
+B3,Grey-box Avg(-logP),summarization,,0.626
+B3,Grey-box Max(-logP),dialogue,,0.556
+B3,Grey-box Max(-logP),qa,,0.622
+B3,Grey-box Max(-logP),summarization,,0.552
+B3,Grey-box Avg(H),dialogue,,0.616
+B3,Grey-box Avg(H),qa,,0.621
+B3,Grey-box Avg(H),summarization,,0.635
+B3,Grey-box Max(H),dialogue,,0.606
+B3,Grey-box Max(H),qa,,0.648
+B3,Grey-box Max(H),summarization,,0.597
+B3,Random,dialogue,,0.534
+B3,Random,qa,,0.5
+B3,Random,summarization,,0.503
